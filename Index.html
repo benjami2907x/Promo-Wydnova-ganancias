@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promo 2025 — Fondo & Kiosco</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161920;
+    --surface2: #1e2230;
+    --border: #2a2f42;
+    --accent: #f5c842;
+    --accent2: #e8703a;
+    --green: #4ade80;
+    --red: #f87171;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse at 20% 0%, rgba(245,200,66,0.06) 0%, transparent 50%),
+                      radial-gradient(ellipse at 80% 100%, rgba(232,112,58,0.06) 0%, transparent 50%);
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13,15,20,0.9);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+  .brand span { color: var(--accent2); }
+  .tabs { display: flex; gap: 8px; }
+  .tab-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .tab-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  /* PAGES */
+  .page { display: none; padding: 32px; max-width: 1100px; margin: 0 auto; animation: fadeIn .3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* SECTION HEADER */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+  }
+  .section-sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* GOAL COUNTER */
+  .goal-display {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .total-block { display:flex; flex-direction:column; gap:4px; }
+  .total-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+  .total-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--accent);
+    line-height: 1;
+    transition: all .4s;
+  }
+  .goal-block { text-align:right; }
+  .goal-pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--accent2);
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 16px;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width .6s cubic-bezier(.4,0,.2,1);
+    min-width: 0%;
+    max-width: 100%;
+  }
+  .goal-input-row {
+    display: flex; gap: 8px; align-items: center; margin-top: 12px;
+  }
+  .goal-input-row input {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 6px 12px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    width: 140px;
+  }
+  .goal-input-row button {
+    padding: 6px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .goal-input-row button:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* GRID */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:720px) { .grid2 { grid-template-columns: 1fr; } nav { padding:14px 16px; } .page { padding:20px 16px; } .total-amount { font-size:48px; } }
+
+  /* FORMS */
+  label { display:block; font-size:13px; font-weight:500; color:var(--muted); margin-bottom:6px; margin-top:14px; }
+  label:first-child { margin-top:0; }
+  input[type=text], input[type=number], input[type=date], select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color .2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 70px; }
+  select option { background: var(--surface2); }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+  }
+  .btn-primary { background: var(--accent); color: #000; }
+  .btn-primary:hover { background: #ffd85a; transform: translateY(-1px); }
+  .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-danger { background: transparent; color: var(--red); border: 1px solid var(--border); font-size:12px; padding:4px 10px; }
+  .btn-danger:hover { background: rgba(248,113,113,0.1); border-color: var(--red); }
+  .btn-sm { padding: 6px 14px; font-size: 13px; }
+  .mt { margin-top: 16px; }
+
+  /* PERSON TAGS */
+  .people-grid {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+  }
+  .person-tag {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .2s;
+    user-select: none;
+  }
+  .person-tag:hover { border-color: var(--accent); }
+  .person-tag.selected { background: rgba(245,200,66,0.15); border-color: var(--accent); color: var(--accent); font-weight: 500; }
+  .person-tag .remove-btn { color: var(--red); font-size:12px; cursor:pointer; line-height:1; }
+
+  /* ENTRIES LIST */
+  .entry-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    animation: slideIn .3s ease;
+  }
+  @keyframes slideIn { from { opacity:0; transform:translateX(-8px); } to { opacity:1; transform:translateX(0); } }
+  .entry-info { flex:1; }
+  .entry-title { font-weight: 600; margin-bottom: 4px; }
+  .entry-meta { font-size: 12px; color: var(--muted); display:flex; flex-wrap:wrap; gap:8px; }
+  .entry-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--green);
+    white-space: nowrap;
+  }
+  .entry-who {
+    display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px;
+  }
+  .who-chip {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: rgba(245,200,66,0.1);
+    border: 1px solid rgba(245,200,66,0.2);
+    color: var(--accent);
+  }
+
+  /* LEADERBOARD */
+  .lb-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .lb-item:last-child { border-bottom: none; }
+  .lb-rank {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--muted);
+    width: 28px;
+    text-align: center;
+  }
+  .lb-rank.top1 { color: var(--accent); }
+  .lb-rank.top2 { color: #c0c0c0; }
+  .lb-rank.top3 { color: #cd7f32; }
+  .lb-bar-wrap { flex: 1; }
+  .lb-name { font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+  .lb-bar-bg { height:5px; background: var(--surface2); border-radius:99px; overflow:hidden; }
+  .lb-bar { height:100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius:99px; transition: width .5s; }
+  .lb-val { font-size: 13px; color: var(--accent); font-weight: 600; white-space:nowrap; }
+
+  /* KIOSKO SPECIFIC */
+  .contrib-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .contrib-tag {
+    display:flex; align-items:center; gap:6px;
+    padding: 5px 12px;
+    border-radius:8px;
+    font-size:13px;
+    cursor:pointer;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    transition: all .2s;
+    user-select:none;
+  }
+  .contrib-tag.selected { background: rgba(232,112,58,0.15); border-color: var(--accent2); color: var(--accent2); }
+  .contrib-type-group { margin-top:12px; }
+  .contrib-type-label { font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:6px; }
+
+  /* DATE ENTRY */
+  .day-entry {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    animation: slideIn .3s ease;
+  }
+  .day-header { display:flex; justify-content:space-between; align-items:flex-start; }
+  .day-date { font-size:12px; color:var(--accent); font-weight:600; text-transform:uppercase; letter-spacing:1px; }
+  .day-title { font-weight:600; font-size:15px; margin-top:4px; }
+  .day-desc { font-size:13px; color:var(--muted); margin-top:4px; }
+  .day-contrib { margin-top:12px; }
+  .contrib-section { margin-top:8px; }
+  .contrib-section-title { font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:4px; }
+
+  /* EMPTY STATE */
+  .empty { text-align:center; padding:40px 20px; color:var(--muted); }
+  .empty-icon { font-size:48px; margin-bottom:12px; }
+  .empty p { font-size:14px; }
+
+  /* MANAGE MEMBERS */
+  .member-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+
+  /* NOTIFICATIONS */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--accent); color:#000;
+    padding: 12px 20px; border-radius:10px;
+    font-weight:600; font-size:14px;
+    transform: translateY(80px); opacity:0;
+    transition: all .3s;
+    z-index:999;
+  }
+  .toast.show { transform:translateY(0); opacity:1; }
+
+  /* TABS inside page */
+  .inner-tabs { display:flex; gap:6px; margin-bottom:20px; flex-wrap:wrap; }
+  .inner-tab {
+    padding: 6px 16px;
+    border-radius:6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    font-family:'DM Sans',sans-serif;
+    transition:all .2s;
+  }
+  .inner-tab.active { background:var(--accent2); border-color:var(--accent2); color:#fff; }
+  .inner-tab:hover:not(.active) { border-color:var(--accent2); color:var(--accent2); }
+  .inner-page { display:none; }
+  .inner-page.active { display:block; }
+
+  select[multiple] { height:auto; min-height:40px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">PROMO <span>2025</span></div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchPage('fondos')">💰 Fondos</button>
+    <button class="tab-btn" onclick="switchPage('kiosco')">🤖 Kiosco</button>
+    <button class="tab-btn" onclick="switchPage('miembros')">👥 Miembros</button>
+  </div>
+</nav>
+
+<!-- ===== PAGE: FONDOS ===== -->
+<div class="page active" id="page-fondos">
+  <div class="section-title">RECAUDACIÓN</div>
+  <div class="section-sub">Seguimiento de ganancias del curso para el fondo de promo</div>
+
+  <!-- GOAL DISPLAY -->
+  <div class="goal-display">
+    <div class="total-block">
+      <span class="total-label">Total recaudado</span>
+      <span class="total-amount" id="total-display">$0</span>
+    </div>
+    <div class="goal-block" style="flex:1">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;color:var(--muted);">Meta: <span id="goal-text">$0</span></span>
+        <span class="goal-pct" id="goal-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="goal-input-row">
+        <input type="number" id="goal-input" placeholder="Meta en $" min="0">
+        <button onclick="setGoal()">Actualizar meta</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="switchInner('fondos','registrar')">+ Registrar ganancia</button>
+    <button class="inner-tab" onclick="switchInner('fondos','historial')">📋 Historial</button>
+    <button class="inner-tab" onclick="switchInner('fondos','ranking')">🏆 Ranking aportes</button>
+  </div>
+
+  <!-- REGISTRAR -->
+  <div class="inner-page active" id="fondos-registrar">
+    <div class="card">
+      <div class="card-title">Nueva ganancia</div>
+      <label>Título / descripción</label>
+      <input type="text" id="f-titulo" placeholder="Ej: Rifa del sábado, venta de empanadas…">
+      <label>Monto obtenido ($)</label>
+      <input type="number" id="f-monto" placeholder="0.00" min="0" step="0.01">
+      <label>Fecha</label>
+      <input type="date" id="f-fecha">
+      <label>¿Quién consiguió esta ganancia?</label>
+      <div class="people-grid" id="f-people-select"></div>
+      <label>Notas adicionales</label>
+      <textarea id="f-notas" placeholder="Opcional…"></textarea>
+      <div class="mt">
+        <button class="btn btn-primary" onclick="addEntry()">💰 Registrar ganancia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORIAL -->
+  <div class="inner-page" id="fondos-historial">
+    <div id="entries-list">
+      <div class="empty"><div class="empty-icon">📭</div><p>Todavía no hay ganancias registradas.</p></div>
+    </div>
+  </div>
+
+  <!-- RANKING -->
+  <div class="inner-page" id="fondos-ranking">
+    <div class="card">
+      <div class="card-title">Ranking — ¿Quién recaudó más?</div>
+      <div id="fondos-lb"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: KIOSCO ===== -->
+<div class="page" id="page-kiosco">
+  <div class="section-title">KIOSCO & MUÑECO</div>
+  <div class="section-sub">Registro de avances, asistencias, materiales y contribuciones</div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="switchInner('kiosco','registrar')">+ Registrar día</button>
+    <button class="inner-tab" onclick="switchInner('kiosco','historial')">📋 Historial</button>
+    <button class="inner-tab" onclick="switchInner('kiosco','ranking')">🏆 Ranking esfuerzo</button>
+  </div>
+
+  <!-- REGISTRAR DÍA -->
+  <div class="inner-page active" id="kiosco-registrar">
+    <div class="card">
+      <div class="card-title">Nuevo día de trabajo</div>
+      <label>Fecha</label>
+      <input type="date" id="k-fecha">
+      <label>Título del avance</label>
+      <input type="text" id="k-titulo" placeholder="Ej: Soldamos la estructura, compramos materiales…">
+      <label>Descripción / notas del día</label>
+      <textarea id="k-desc" placeholder="Detallá qué se hizo…"></textarea>
+
+      <!-- PER PERSON CONTRIBUTIONS -->
+      <label style="margin-top:18px;">Seleccioná quiénes participaron y qué aportaron</label>
+      <div id="k-people-contrib"></div>
+
+      <div class="mt">
+        <button class="btn btn-primary" onclick="addDayEntry()">🤖 Guardar día</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORIAL KIOSCO -->
+  <div class="inner-page" id="kiosco-historial">
+    <div id="kiosco-list">
+      <div class="empty"><div class="empty-icon">🏗️</div><p>Todavía no hay días registrados.</p></div>
+    </div>
+  </div>
+
+  <!-- RANKING KIOSCO -->
+  <div class="inner-page" id="kiosco-ranking">
+    <div class="card">
+      <div class="card-title">Ranking — Esfuerzo total</div>
+      <div id="kiosco-lb"></div>
+    </div>
+    <div class="card" style="margin-top:0">
+      <div class="card-title">Desglose por tipo de aporte</div>
+      <div id="kiosco-lb-detail"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: MIEMBROS ===== -->
+<div class="page" id="page-miembros">
+  <div class="section-title">MIEMBROS</div>
+  <div class="section-sub">Administrá la lista de las 23 personas del curso</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Agregar persona</div>
+      <label>Nombre</label>
+      <input type="text" id="m-nombre" placeholder="Nombre y apellido">
+      <div class="mt">
+        <button class="btn btn-primary" onclick="addMember()">+ Agregar</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Lista actual (<span id="member-count">0</span> personas)</div>
+      <div class="member-list" id="member-list">
+        <div class="empty" style="padding:20px 0;"><p>Agregá personas con el formulario.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================
+// STATE
+// ============================
+let state = {
+  members: [],
+  goal: 0,
+  entries: [],       // fondos
+  dayEntries: [],    // kiosco
+};
+
+const CONTRIB_TYPES = [
+  { key: 'presencia', label: '🙋 Estuvo presente', points: 1 },
+  { key: 'materiales', label: '🔩 Aportó materiales', points: 3 },
+  { key: 'dinero', label: '💵 Aportó dinero propio', points: 3 },
+  { key: 'alimentos', label: '🍕 Trajo alimentos/insumos', points: 2 },
+  { key: 'herramientas', label: '🔧 Trajo herramientas', points: 2 },
+  { key: 'liderazgo', label: '⭐ Coordinó/lideró', points: 2 },
+  { key: 'limpieza', label: '🧹 Limpieza/orden', points: 1 },
+  { key: 'transporte', label: '🚗 Ayudó con transporte', points: 1 },
+];
+
+// ============================
+// PERSISTENCE
+// ============================
+function save() {
+  try { localStorage.setItem('promo2025', JSON.stringify(state)); } catch(e){}
+}
+function load() {
+  try {
+    const d = localStorage.getItem('promo2025');
+    if(d) state = JSON.parse(d);
+    if(!state.members) state.members = [];
+    if(!state.entries) state.entries = [];
+    if(!state.dayEntries) state.dayEntries = [];
+    if(!state.goal) state.goal = 0;
+  } catch(e){}
+}
+
+// ============================
+// NAVIGATION
+// ============================
+function switchPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderAll();
+}
+function switchInner(page, id) {
+  document.querySelectorAll(`#page-${page} .inner-page`).forEach(p=>p.classList.remove('active'));
+  document.getElementById(page+'-'+id).classList.add('active');
+  document.querySelectorAll(`#page-${page} .inner-tab`).forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderAll();
+}
+
+// ============================
+// TOAST
+// ============================
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+// ============================
+// MEMBERS
+// ============================
+function addMember() {
+  const n = document.getElementById('m-nombre').value.trim();
+  if(!n) return toast('Escribí un nombre primero');
+  if(state.members.includes(n)) return toast('Ya está en la lista');
+  state.members.push(n);
+  save();
+  document.getElementById('m-nombre').value='';
+  renderAll();
+  toast('✅ '+n+' agregado/a');
+}
+function removeMember(name) {
+  if(!confirm('¿Eliminar a '+name+'?')) return;
+  state.members = state.members.filter(m=>m!==name);
+  save(); renderAll();
+}
+
+function renderMembers() {
+  const list = document.getElementById('member-list');
+  document.getElementById('member-count').textContent = state.members.length;
+  if(!state.members.length) {
+    list.innerHTML = '<div class="empty" style="padding:20px 0;"><p>Agregá personas con el formulario.</p></div>';
+    return;
+  }
+  list.innerHTML = state.members.map(m=>`
+    <div class="person-tag">
+      ${m}
+      <span class="remove-btn" onclick="removeMember('${escHtml(m)}')" title="Eliminar">✕</span>
+    </div>
+  `).join('');
+}
+
+// ============================
+// FONDOS — People Select
+// ============================
+let selectedPeople = new Set();
+
+function renderFPeopleSelect() {
+  const c = document.getElementById('f-people-select');
+  if(!state.members.length) {
+    c.innerHTML = '<span style="color:var(--muted);font-size:13px;">Agregá personas en la pestaña "Miembros" primero.</span>';
+    return;
+  }
+  c.innerHTML = state.members.map(m=>`
+    <div class="person-tag ${selectedPeople.has(m)?'selected':''}" onclick="toggleFPerson('${escHtml(m)}')">
+      ${m}
+    </div>
+  `).join('');
+}
+
+function toggleFPerson(name) {
+  if(selectedPeople.has(name)) selectedPeople.delete(name);
+  else selectedPeople.add(name);
+  renderFPeopleSelect();
+}
+
+// ============================
+// FONDOS — Add Entry
+// ============================
+function addEntry() {
+  const titulo = document.getElementById('f-titulo').value.trim();
+  const monto = parseFloat(document.getElementById('f-monto').value);
+  const fecha = document.getElementById('f-fecha').value;
+  const notas = document.getElementById('f-notas').value.trim();
+  if(!titulo) return toast('Escribí un título');
+  if(isNaN(monto)||monto<=0) return toast('Ingresá un monto válido');
+  if(!fecha) return toast('Seleccioná una fecha');
+
+  state.entries.unshift({
+    id: Date.now(),
+    titulo, monto, fecha, notas,
+    people: [...selectedPeople],
+  });
+  save();
+  // reset
+  document.getElementById('f-titulo').value='';
+  document.getElementById('f-monto').value='';
+  document.getElementById('f-notas').value='';
+  selectedPeople.clear();
+  renderAll();
+  toast('💰 Ganancia registrada: $'+monto.toFixed(2));
+}
+
+// ============================
+// FONDOS — Render
+// ============================
+function renderTotal() {
+  const total = state.entries.reduce((s,e)=>s+e.monto,0);
+  document.getElementById('total-display').textContent = '$'+fmtNum(total);
+  const pct = state.goal>0 ? Math.min(100, Math.round(total/state.goal*100)) : 0;
+  document.getElementById('goal-pct').textContent = pct+'%';
+  document.getElementById('progress-fill').style.width = pct+'%';
+  document.getElementById('goal-text').textContent = '$'+fmtNum(state.goal);
+  if(state.goal>0) document.getElementById('goal-input').placeholder = state.goal;
+}
+
+function setGoal() {
+  const v = parseFloat(document.getElementById('goal-input').value);
+  if(isNaN(v)||v<0) return toast('Ingresá una meta válida');
+  state.goal = v;
+  save(); renderTotal();
+  document.getElementById('goal-input').value='';
+  toast('Meta actualizada: $'+fmtNum(v));
+}
+
+function renderEntries() {
+  const c = document.getElementById('entries-list');
+  if(!state.entries.length) {
+    c.innerHTML='<div class="empty"><div class="empty-icon">📭</div><p>Todavía no hay ganancias registradas.</p></div>';
+    return;
+  }
+  c.innerHTML = state.entries.map(e=>`
+    <div class="entry-item">
+      <div class="entry-info">
+        <div class="entry-title">${escHtml(e.titulo)}</div>
+        <div class="entry-meta">
+          <span>📅 ${fmtDate(e.fecha)}</span>
+          ${e.notas?`<span>📝 ${escHtml(e.notas)}</span>`:''}
+        </div>
+        ${e.people.length?`<div class="entry-who">${e.people.map(p=>`<span class="who-chip">${escHtml(p)}</span>`).join('')}</div>`:''}
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <span class="entry-amount">$${fmtNum(e.monto)}</span>
+        <button class="btn btn-danger" onclick="removeEntry(${e.id})">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function removeEntry(id) {
+  if(!confirm('¿Eliminar esta entrada?')) return;
+  state.entries = state.entries.filter(e=>e.id!==id);
+  save(); renderAll();
+}
+
+function renderFondosLb() {
+  const c = document.getElementById('fondos-lb');
+  const scores = {};
+  state.members.forEach(m=>scores[m]=0);
+  state.entries.forEach(e=>{
+    if(e.people.length>0) {
+      const share = e.monto/e.people.length;
+      e.people.forEach(p=>{ if(scores[p]!==undefined) scores[p]+=share; });
+    }
+  });
+  const sorted = Object.entries(scores).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  if(!sorted.length) { c.innerHTML='<div class="empty" style="padding:20px 0;"><p>Registrá ganancias con personas asignadas para ver el ranking.</p></div>'; return; }
+  const max = sorted[0][1];
+  c.innerHTML = sorted.map(([name,val],i)=>`
+    <div class="lb-item">
+      <div class="lb-rank ${i===0?'top1':i===1?'top2':i===2?'top3':''}">${i+1}</div>
+      <div class="lb-bar-wrap">
+        <div class="lb-name">${escHtml(name)}</div>
+        <div class="lb-bar-bg"><div class="lb-bar" style="width:${Math.round(val/max*100)}%"></div></div>
+      </div>
+      <div class="lb-val">$${fmtNum(val)}</div>
+    </div>
+  `).join('');
+}
+
+// ============================
+// KIOSCO — People Contrib
+// ============================
+// selectedKiosco: { name -> Set of contrib keys }
+let selectedKiosco = {};
+
+function renderKPeopleContrib() {
+  const c = document.getElementById('k-people-contrib');
+  if(!state.members.length) {
+    c.innerHTML='<span style="color:var(--muted);font-size:13px;">Agregá personas en la pestaña "Miembros" primero.</span>';
+    return;
+  }
+  c.innerHTML = state.members.map(m=>{
+    const sel = selectedKiosco[m] || new Set();
+    const isPresent = sel.has('presencia');
+    return `
+      <div style="margin-bottom:10px;border:1px solid ${isPresent?'var(--accent2)':'var(--border)'};border-radius:10px;padding:12px 14px;background:${isPresent?'rgba(232,112,58,0.06)':'var(--surface2)'};">
+        <div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="toggleKPerson('${escHtml(m)}')">
+          <div style="width:20px;height:20px;border-radius:50%;border:2px solid ${isPresent?'var(--accent2)':'var(--border)'};background:${isPresent?'var(--accent2)':'transparent'};display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">${isPresent?'✓':''}</div>
+          <span style="font-weight:500;font-size:14px;">${escHtml(m)}</span>
+        </div>
+        ${isPresent?`
+        <div class="contrib-tags" id="contrib-tags-${escId(m)}">
+          ${CONTRIB_TYPES.filter(t=>t.key!=='presencia').map(t=>`
+            <div class="contrib-tag ${sel.has(t.key)?'selected':''}" onclick="toggleKContrib('${escHtml(m)}','${t.key}')">
+              ${t.label}
+            </div>
+          `).join('')}
+        </div>`:''}
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleKPerson(name) {
+  if(!selectedKiosco[name]) selectedKiosco[name] = new Set();
+  if(selectedKiosco[name].has('presencia')) {
+    selectedKiosco[name].clear();
+  } else {
+    selectedKiosco[name].add('presencia');
+  }
+  renderKPeopleContrib();
+}
+
+function toggleKContrib(name, key) {
+  if(!selectedKiosco[name]) selectedKiosco[name] = new Set();
+  if(selectedKiosco[name].has(key)) selectedKiosco[name].delete(key);
+  else selectedKiosco[name].add(key);
+  renderKPeopleContrib();
+}
+
+// ============================
+// KIOSCO — Add Day
+// ============================
+function addDayEntry() {
+  const fecha = document.getElementById('k-fecha').value;
+  const titulo = document.getElementById('k-titulo').value.trim();
+  const desc = document.getElementById('k-desc').value.trim();
+  if(!fecha) return toast('Seleccioná la fecha');
+  if(!titulo) return toast('Escribí un título de avance');
+
+  const contribs = {};
+  Object.entries(selectedKiosco).forEach(([name, keys])=>{
+    if(keys.has('presencia')) contribs[name] = [...keys];
+  });
+  if(!Object.keys(contribs).length) return toast('Seleccioná al menos una persona');
+
+  state.dayEntries.unshift({ id:Date.now(), fecha, titulo, desc, contribs });
+  save();
+  document.getElementById('k-titulo').value='';
+  document.getElementById('k-desc').value='';
+  document.getElementById('k-fecha').value='';
+  selectedKiosco={};
+  renderAll();
+  toast('🤖 Día registrado');
+}
+
+// ============================
+// KIOSCO — Render
+// ============================
+function renderKioscoList() {
+  const c = document.getElementById('kiosco-list');
+  if(!state.dayEntries.length) {
+    c.innerHTML='<div class="empty"><div class="empty-icon">🏗️</div><p>Todavía no hay días registrados.</p></div>';
+    return;
+  }
+  c.innerHTML = state.dayEntries.map(d=>{
+    const names = Object.keys(d.contribs);
+    return `
+      <div class="day-entry">
+        <div class="day-header">
+          <div>
+            <div class="day-date">📅 ${fmtDate(d.fecha)}</div>
+            <div class="day-title">${escHtml(d.titulo)}</div>
+            ${d.desc?`<div class="day-desc">${escHtml(d.desc)}</div>`:''}
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="removeDayEntry(${d.id})">✕</button>
+        </div>
+        <div class="day-contrib">
+          <div class="contrib-section-title">👥 ${names.length} participante${names.length!==1?'s':''}</div>
+          <div class="entry-who" style="margin-top:6px;">
+            ${names.map(n=>{
+              const keys = d.contribs[n];
+              const extras = keys.filter(k=>k!=='presencia').map(k=>CONTRIB_TYPES.find(t=>t.key===k)?.label||k);
+              return `<div style="display:flex;flex-direction:column;gap:2px;margin-bottom:6px;">
+                <span class="who-chip">${escHtml(n)}</span>
+                ${extras.map(e=>`<span style="font-size:10px;color:var(--accent2);padding-left:4px;">${e}</span>`).join('')}
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function removeDayEntry(id) {
+  if(!confirm('¿Eliminar este día?')) return;
+  state.dayEntries = state.dayEntries.filter(e=>e.id!==id);
+  save(); renderAll();
+}
+
+function getKioscoScores() {
+  const scores = {};
+  const details = {};
+  state.members.forEach(m=>{ scores[m]=0; details[m]={}; CONTRIB_TYPES.forEach(t=>{ details[m][t.key]=0; }); });
+  state.dayEntries.forEach(d=>{
+    Object.entries(d.contribs).forEach(([name, keys])=>{
+      if(scores[name]===undefined) { scores[name]=0; details[name]={}; CONTRIB_TYPES.forEach(t=>{ details[name][t.key]=0; }); }
+      keys.forEach(k=>{
+        const t = CONTRIB_TYPES.find(t=>t.key===k);
+        if(t) { scores[name]+=t.points; details[name][k]=(details[name][k]||0)+1; }
+      });
+    });
+  });
+  return {scores, details};
+}
+
+function renderKioscoLb() {
+  const {scores, details} = getKioscoScores();
+  const c = document.getElementById('kiosco-lb');
+  const c2 = document.getElementById('kiosco-lb-detail');
+  const sorted = Object.entries(scores).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  if(!sorted.length) { c.innerHTML='<div class="empty" style="padding:20px 0;"><p>Registrá días para ver el ranking.</p></div>'; c2.innerHTML=''; return; }
+  const max = sorted[0][1];
+  c.innerHTML = sorted.map(([name,val],i)=>`
+    <div class="lb-item">
+      <div class="lb-rank ${i===0?'top1':i===1?'top2':i===2?'top3':''}">${i+1}</div>
+      <div class="lb-bar-wrap">
+        <div class="lb-name">${escHtml(name)}</div>
+        <div class="lb-bar-bg"><div class="lb-bar" style="width:${Math.round(val/max*100)}%"></div></div>
+      </div>
+      <div class="lb-val">${val} pts</div>
+    </div>
+  `).join('');
+
+  c2.innerHTML = sorted.slice(0,10).map(([name])=>{
+    const d = details[name];
+    const tags = CONTRIB_TYPES.filter(t=>d[t.key]>0).map(t=>`<span class="who-chip" style="background:rgba(232,112,58,0.1);border-color:rgba(232,112,58,0.2);color:var(--accent2);">${t.label} ×${d[t.key]}</span>`).join('');
+    return `<div class="lb-item"><div class="lb-bar-wrap"><div class="lb-name">${escHtml(name)}</div><div class="entry-who">${tags}</div></div></div>`;
+  }).join('');
+}
+
+// ============================
+// RENDER ALL
+// ============================
+function renderAll() {
+  renderMembers();
+  renderTotal();
+  renderFPeopleSelect();
+  renderEntries();
+  renderFondosLb();
+  renderKPeopleContrib();
+  renderKioscoList();
+  renderKioscoLb();
+}
+
+// ============================
+// UTILS
+// ============================
+function fmtNum(n) {
+  return n.toLocaleString('es-AR', {minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function fmtDate(d) {
+  if(!d) return '';
+  const [y,m,day] = d.split('-');
+  return `${day}/${m}/${y}`;
+}
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function escId(s) { return s.replace(/[^a-zA-Z0-9]/g,'_'); }
+
+// ============================
+// INIT
+// ============================
+load();
+// Set today's date as default
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('f-fecha').value = today;
+document.getElementById('k-fecha').value = today;
+renderAll();
+</script>
+</body>
+</html>
